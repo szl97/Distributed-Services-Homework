@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  # Zookeeper - 用于Dubbo服务注册与发现
+  zookeeper:
+    image: zookeeper:3.8
+    container_name: zookeeper
+    ports:
+      - "2181:2181"
+    environment:
+      - ALLOW_ANONYMOUS_LOGIN=yes
+      - ZOO_MY_ID=1
+      - ZOO_SERVERS=server.1=zookeeper:2888:3888;2181
+    volumes:
+      - zookeeper-data:/data
+      - zookeeper-datalog:/datalog
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  # Tomcat - 用于部署Axis2 Web服务
+  tomcat:
+    image: tomcat:9.0-jdk11
+    container_name: tomcat-axis2
+    ports:
+      - "8090:8080"
+    volumes:
+      - ./axis2-webapps:/usr/local/tomcat/webapps
+    environment:
+      - CATALINA_OPTS=-Xms512M -Xmx1024M
+    networks:
+      - app-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  zookeeper-data:
+    driver: local
+  zookeeper-datalog:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge

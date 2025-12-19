@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<service name="PersonWebService"
+         targetNamespace="http://service.example.com">
+
+    <description>Person Web Service based on Apache Axis2</description>
+
+    <parameter name="ServiceClass">
+        com.example.service.PersonWebService
+    </parameter>
+
+    <messageReceivers>
+        <messageReceiver mep="http://www.w3.org/ns/wsdl/in-only"
+            class="org.apache.axis2.rpc.receivers.RPCInOnlyMessageReceiver"/>
+        <messageReceiver mep="http://www.w3.org/ns/wsdl/in-out"
+            class="org.apache.axis2.rpc.receivers.RPCMessageReceiver"/>
+    </messageReceivers>
+
+    <operation name="createPerson">
+        <messageReceiver
+            class="org.apache.axis2.rpc.receivers.RPCMessageReceiver"/>
+    </operation>
+
+    <operation name="getPerson">
+        <messageReceiver
+            class="org.apache.axis2.rpc.receivers.RPCMessageReceiver"/>
+    </operation>
+
+    <operation name="getName">
+        <messageReceiver
+            class="org.apache.axis2.rpc.receivers.RPCMessageReceiver"/>
+    </operation>
+
+    <operation name="setName">
+        <messageReceiver
+            class="org.apache.axis2.rpc.receivers.RPCInOnlyMessageReceiver"/>
+    </operation>
+
+    <operation name="getAge">
+        <messageReceiver
+            class="org.apache.axis2.rpc.receivers.RPCMessageReceiver"/>
+    </operation>
+
+    <operation name="setAge">
+        <messageReceiver
+            class="org.apache.axis2.rpc.receivers.RPCInOnlyMessageReceiver"/>
+    </operation>
+
+    <operation name="getGender">
+        <messageReceiver
+            class="org.apache.axis2.rpc.receivers.RPCMessageReceiver"/>
+    </operation>
+
+    <operation name="setGender">
+        <messageReceiver
+            class="org.apache.axis2.rpc.receivers.RPCInOnlyMessageReceiver"/>
+    </operation>
+
+    <operation name="sayHello">
+        <messageReceiver
+            class="org.apache.axis2.rpc.receivers.RPCMessageReceiver"/>
+    </operation>
+</service>
