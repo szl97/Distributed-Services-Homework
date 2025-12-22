@@ -44,6 +44,21 @@
 - ✅ 健康检查与自动恢复
 - ✅ 微服务间通信与协作
 
+### [作业4：微服务的可观测性](hw4/README.md)
+
+在作业3的基础上，增加了完整的可观测性功能：
+
+1. **Prometheus监控** - 收集所有微服务的性能指标
+2. **Grafana可视化** - 实时展示系统运行状态
+3. **Jaeger追踪** - 分布式请求链路追踪
+4. **OpenTelemetry集成** - 标准化的可观测性框架
+
+**监控指标**：
+- 📊 HTTP请求速率、延迟、错误率
+- 💻 CPU、内存、事件循环延迟
+- 📈 业务指标（订单数、用户数、商品数）
+- 🔍 完整的服务调用链路追踪
+
 ## 快速开始
 
 ### 作业1：服务开发和调用
@@ -107,6 +122,32 @@ minikube service frontend -n e-commerce
 
 详细步骤请查看：[作业3 - hw3/README.md](hw3/README.md)
 
+### 作业4：微服务的可观测性
+
+```bash
+# 启动Kubernetes集群（如果尚未启动）
+minikube start --driver=docker --cpus=4 --memory=4096
+
+# 进入作业4目录
+cd hw4
+
+# 配置Docker环境
+eval $(minikube docker-env)
+
+# 构建带有可观测性的服务镜像
+./build-images.sh
+
+# 部署所有服务和监控组件
+./deploy.sh
+
+# 访问监控界面
+# Prometheus: kubectl port-forward -n e-commerce service/prometheus 9090:9090
+# Grafana: kubectl port-forward -n e-commerce service/grafana 3001:3000
+# Jaeger: kubectl port-forward -n e-commerce service/jaeger-query 16686:16686
+```
+
+详细步骤请查看：[作业4 - hw4/README.md](hw4/README.md)
+
 ## 项目结构
 
 ```
@@ -144,6 +185,31 @@ Distributed-Services-Homework/
 │   ├── deploy.sh               # 部署脚本
 │   ├── cleanup.sh              # 清理脚本
 │   └── README.md               # 作业3说明
+├── hw4/                        # 作业4：微服务的可观测性
+│   ├── services/
+│   │   ├── frontend/           # 前端服务
+│   │   ├── api-gateway/        # API网关（增强）
+│   │   ├── user-service/       # 用户服务（增强）
+│   │   ├── product-service/    # 商品服务（增强）
+│   │   └── order-service/      # 订单服务（增强）
+│   │       └── src/
+│   │           ├── index.js    # 主程序
+│   │           ├── metrics.js  # Prometheus指标
+│   │           └── tracing.js  # OpenTelemetry追踪
+│   ├── k8s/
+│   │   ├── monitoring/         # 监控组件配置
+│   │   │   ├── prometheus-config.yaml
+│   │   │   ├── prometheus-deployment.yaml
+│   │   │   ├── grafana-config.yaml
+│   │   │   ├── grafana-deployment.yaml
+│   │   │   └── jaeger-deployment.yaml
+│   │   └── *-deployment.yaml   # 服务部署配置
+│   ├── doc/
+│   │   └── Homework-4.md       # 作业4详细报告
+│   ├── build-images.sh         # 镜像构建脚本
+│   ├── deploy.sh               # 部署脚本
+│   ├── cleanup.sh              # 清理脚本
+│   └── README.md               # 作业4说明
 └── README.md                   # 本文件
 ```
 
@@ -210,6 +276,15 @@ docker-compose down
 - **服务发现**: Kubernetes DNS
 - **负载均衡**: Kubernetes Service
 
+### 作业4：微服务可观测性
+
+- **监控系统**: Prometheus 2.48 + Grafana 10.2
+- **追踪系统**: Jaeger 1.51 + OpenTelemetry
+- **指标库**: prom-client 15.1 (Node.js)
+- **追踪SDK**: @opentelemetry/sdk-node 0.45
+- **数据格式**: OTLP (OpenTelemetry Protocol)
+- **存储**: 内存/PVC (可扩展)
+
 ## 开发环境
 
 ### 作业1
@@ -223,12 +298,12 @@ docker-compose down
 - pip (Python包管理器)
 - IDE: PyCharm / VS Code / Jupyter Notebook
 
-### 作业3
+### 作业3 & 作业4
 - Docker & Docker Compose
 - Minikube
 - kubectl
 - Node.js 18+ (用于本地开发)
-- 推荐：4核CPU，4GB以上内存
+- 推荐：4核CPU，4GB以上内存（作业4建议8GB）
 
 ## 常见问题
 
@@ -286,6 +361,10 @@ mvn spring-boot:run
 ### 作业3：微服务部署与运行
 - **[作业3说明](hw3/README.md)** - 微服务部署完整指南（推荐首次阅读）
 - [作业3报告](hw3/doc/Homework-3.md) - 详细实现说明和测试结果
+
+### 作业4：微服务的可观测性
+- **[作业4说明](hw4/README.md)** - 可观测性实现完整指南（推荐首次阅读）
+- [作业4报告](hw4/doc/Homework-4.md) - 详细实现说明、架构设计和测试验证
 
 ## 贡献指南
 
