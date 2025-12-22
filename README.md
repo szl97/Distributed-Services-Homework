@@ -27,6 +27,23 @@
 - 🥈 PMF: MAE 0.6853（精度与效率平衡最佳）
 - 🥉 IPCC: MAE 0.6965（稳定可靠）
 
+### [作业3：微服务部署与运行](hw3/README.md)
+
+实现了基于Kubernetes的电商微服务系统，包含5个微服务：
+
+1. **Frontend Service** - 前端用户界面
+2. **API Gateway** - API网关，统一入口
+3. **User Service** - 用户管理服务
+4. **Product Service** - 商品管理服务
+5. **Order Service** - 订单管理服务（跨服务调用）
+
+**技术特性**：
+- ✅ Minikube本地Kubernetes集群
+- ✅ Docker容器化部署
+- ✅ 服务发现与负载均衡
+- ✅ 健康检查与自动恢复
+- ✅ 微服务间通信与协作
+
 ## 快速开始
 
 ### 作业1：服务开发和调用
@@ -63,6 +80,33 @@ cat ../results/quick_experiment_results_100x500.txt
 
 详细步骤请查看：[作业2 - hw2/README.md](hw2/README.md)
 
+### 作业3：微服务部署与运行
+
+```bash
+# 安装Minikube（macOS）
+brew install minikube
+
+# 启动Kubernetes集群
+minikube start --driver=docker --cpus=4 --memory=4096
+
+# 进入作业3目录
+cd hw3
+
+# 配置Docker环境
+eval $(minikube docker-env)
+
+# 构建所有镜像
+./build-images.sh
+
+# 部署到Kubernetes
+./deploy.sh
+
+# 访问应用
+minikube service frontend -n e-commerce
+```
+
+详细步骤请查看：[作业3 - hw3/README.md](hw3/README.md)
+
 ## 项目结构
 
 ```
@@ -87,6 +131,19 @@ Distributed-Services-Homework/
 │   ├── README.md               # 作业2说明
 │   ├── EXPERIMENT_REPORT.md    # 实验报告
 │   └── USAGE.md               # 使用指南
+├── hw3/                        # 作业3：微服务部署与运行
+│   ├── services/
+│   │   ├── frontend/           # 前端服务
+│   │   ├── api-gateway/        # API网关
+│   │   ├── user-service/       # 用户服务
+│   │   ├── product-service/    # 商品服务
+│   │   └── order-service/      # 订单服务
+│   ├── k8s/                    # Kubernetes配置文件
+│   ├── doc/                    # 详细文档
+│   ├── build-images.sh         # 镜像构建脚本
+│   ├── deploy.sh               # 部署脚本
+│   ├── cleanup.sh              # 清理脚本
+│   └── README.md               # 作业3说明
 └── README.md                   # 本文件
 ```
 
@@ -143,6 +200,16 @@ docker-compose down
   - scikit-learn - 机器学习工具
 - **数据集**: WS-DREAM Dataset#1 (339用户 × 5,825服务)
 
+### 作业3：微服务部署
+
+- **容器编排**: Kubernetes (Minikube)
+- **容器运行时**: Docker
+- **后端框架**: Node.js + Express
+- **前端**: HTML5 + CSS3 + JavaScript
+- **通信协议**: HTTP/REST + JSON
+- **服务发现**: Kubernetes DNS
+- **负载均衡**: Kubernetes Service
+
 ## 开发环境
 
 ### 作业1
@@ -155,6 +222,13 @@ docker-compose down
 - Python 3.10+
 - pip (Python包管理器)
 - IDE: PyCharm / VS Code / Jupyter Notebook
+
+### 作业3
+- Docker & Docker Compose
+- Minikube
+- kubectl
+- Node.js 18+ (用于本地开发)
+- 推荐：4核CPU，4GB以上内存
 
 ## 常见问题
 
@@ -208,6 +282,10 @@ mvn spring-boot:run
 - [使用指南](hw2/USAGE.md) - 如何运行实验和使用代码
 - [项目总结](hw2/PROJECT_SUMMARY.md) - 项目完成情况总结
 - [方法详解](hw2/doc/homework2-qos-prediction.md) - 5种算法原理详细说明
+
+### 作业3：微服务部署与运行
+- **[作业3说明](hw3/README.md)** - 微服务部署完整指南（推荐首次阅读）
+- [作业3报告](hw3/doc/Homework-3.md) - 详细实现说明和测试结果
 
 ## 贡献指南
 

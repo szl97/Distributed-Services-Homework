@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Microservices Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>E-Commerce Microservices Demo</h1>
+            <p class="subtitle">基于Kubernetes的微服务架构演示</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('users')">用户管理</button>
+            <button class="tab-button" onclick="showTab('products')">商品列表</button>
+            <button class="tab-button" onclick="showTab('orders')">订单管理</button>
+            <button class="tab-button" onclick="showTab('create-order')">创建订单</button>
+        </div>
+
+        <div class="content">
+            <!-- Users Tab -->
+            <div id="users-tab" class="tab-content active">
+                <h2>用户列表</h2>
+                <button onclick="loadUsers()" class="btn">刷新用户列表</button>
+                <div id="users-list" class="data-container">
+                    <p class="loading">点击"刷新用户列表"加载数据...</p>
+                </div>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="products-tab" class="tab-content">
+                <h2>商品列表</h2>
+                <button onclick="loadProducts()" class="btn">刷新商品列表</button>
+                <div id="products-list" class="data-container">
+                    <p class="loading">点击"刷新商品列表"加载数据...</p>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders-tab" class="tab-content">
+                <h2>订单列表</h2>
+                <button onclick="loadOrders()" class="btn">刷新订单列表</button>
+                <div id="orders-list" class="data-container">
+                    <p class="loading">点击"刷新订单列表"加载数据...</p>
+                </div>
+            </div>
+
+            <!-- Create Order Tab -->
+            <div id="create-order-tab" class="tab-content">
+                <h2>创建新订单</h2>
+                <form id="order-form" onsubmit="createOrder(event)">
+                    <div class="form-group">
+                        <label for="userId">用户ID:</label>
+                        <input type="number" id="userId" name="userId" required min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="productId">商品ID:</label>
+                        <input type="number" id="productId" name="productId" required min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">数量:</label>
+                        <input type="number" id="quantity" name="quantity" required min="1">
+                    </div>
+                    <button type="submit" class="btn btn-primary">创建订单</button>
+                </form>
+                <div id="order-result" class="result-container"></div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="service-status">
+                <h3>服务状态</h3>
+                <div id="service-status" class="status-grid">
+                    <div class="status-item">
+                        <span class="status-label">API Gateway:</span>
+                        <span id="gateway-status" class="status-indicator">检查中...</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">User Service:</span>
+                        <span id="user-status" class="status-indicator">未知</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Product Service:</span>
+                        <span id="product-status" class="status-indicator">未知</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Order Service:</span>
+                        <span id="order-status" class="status-indicator">未知</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
