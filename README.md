@@ -346,24 +346,24 @@ mvn spring-boot:run
 ## 文档索引
 
 ### 作业1：服务开发和调用
-- **[快速启动指南](QUICKSTART.md)** - 5分钟快速上手（推荐首次使用）
+- **[快速启动指南](QUICKSTART.md)** - 快速启动推荐
 - [Docker环境配置](DOCKER-SETUP.md) - Docker详细使用说明
 - [作业1说明](hw1/README.md) - 服务开发和调用完整指南
 - [作业1解答](hw1/doc/homework1-solution.md) - 完整代码和实现细节
 
 ### 作业2：服务QoS预测
-- **[作业2说明](hw2/README.md)** - QoS预测项目概览（推荐首次阅读）
+- **[作业2说明](hw2/README.md)** - QoS预测项目概览
 - [实验报告](hw2/EXPERIMENT_REPORT.md) - 详细实验结果和分析
 - [使用指南](hw2/USAGE.md) - 如何运行实验和使用代码
 - [项目总结](hw2/PROJECT_SUMMARY.md) - 项目完成情况总结
 - [方法详解](hw2/doc/homework2-qos-prediction.md) - 5种算法原理详细说明
 
 ### 作业3：微服务部署与运行
-- **[作业3说明](hw3/README.md)** - 微服务部署完整指南（推荐首次阅读）
+- **[作业3说明](hw3/README.md)** - 微服务部署完整指南
 - [作业3报告](hw3/doc/Homework-3.md) - 详细实现说明和测试结果
 
 ### 作业4：微服务的可观测性
-- **[作业4说明](hw4/README.md)** - 可观测性实现完整指南（推荐首次阅读）
+- **[作业4说明](hw4/README.md)** - 可观测性实现完整指南
 - [作业4报告](hw4/doc/Homework-4.md) - 详细实现说明、架构设计和测试验证
 
 ## 贡献指南
